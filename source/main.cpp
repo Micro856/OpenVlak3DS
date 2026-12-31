@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <utility>
+#include <chrono>
 
 #include <3ds.h>
 
@@ -8,6 +9,7 @@
 #include "logic.hpp"
 
 using namespace std;
+using namespace std::chrono;
 
 void movement (vector< pair < pair < int, int >, string > >& train, char direction, pair < int, int > dimentions) {
     pair < int, int > position = train[0].first;
@@ -48,6 +50,9 @@ int main () {
     pair < int, int > board_dimentions = { 12, 20 };
     char direction = 'E';
 
+    long long int delta_time = 0;
+    auto time = high_resolution_clock::now();
+
     gfxInitDefault ();
     PrintConsole game;
     PrintConsole log;
@@ -55,6 +60,9 @@ int main () {
     consoleInit (GFX_BOTTOM, &log);
 
     while (aptMainLoop ()) {
+        consoleSelect(&log);
+        cout << "Deltatime: " << delta_time << endl;
+
         gspWaitForVBlank ();
         gfxSwapBuffers ();
         hidScanInput ();
@@ -88,8 +96,13 @@ int main () {
             direction = 'W';
         }
         if (kDown & KEY_DRIGHT) {
-            direction = 'N';
+            direction = 'E';
         }
+
+        auto tmp_time = high_resolution_clock::now();
+        auto tmp_delta_time = duration_cast<milliseconds>(tmp_time - time);
+        delta_time = tmp_delta_time.count();
+        time = tmp_time;
     }
 
     gfxExit ();
