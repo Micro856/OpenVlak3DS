@@ -25,7 +25,9 @@ void collision_food (vector< pair < pair < int, int >, string > >& food, vector<
         if ( train[0].first.first == food[i].first.first && train[0].first.second == food[i].first.second) {
             consoleSelect(console);
             cout << "YUM!" << endl;
+            pair < pair < int, int >, string > new_car = food[i];
             food.erase (food.begin() + i);
+            train.push_back (food[i]);
         }
     }   
 }
