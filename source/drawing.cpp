@@ -5,26 +5,27 @@
 #include <3ds.h>
 
 #include "drawing.hpp"
+#include "game_objects.hpp"
 
 using namespace std;
 
-void draw_border (vector< pair < int, int > > vector, PrintConsole& console) {
+void draw_border (vector< BoardWall > vector, PrintConsole& console) {
     int size = vector.size();
     for (int i = 0; i < size; i++) {
-        int x = vector[i].second;
-        int y = vector[i].first;
+        int x = vector[i].x;
+        int y = vector[i].y;
         console.cursorX = x + 2;
         console.cursorY = y + 2;
         cout << "#";
     }
 }
 
-void draw_exit (pair < pair < int, int >, bool > exit, PrintConsole& console) {
-    int x = exit.first.second;
-    int y = exit.first.first;
+void draw_exit (Exit exit, PrintConsole& console) {
+    int x = exit.x;
+    int y = exit.y;
     console.cursorX = x + 2;
     console.cursorY = y + 2;
-    if ( exit.second ) {
+    if ( exit.state ) {
         cout << " ";
     } else {
         cout << "E";

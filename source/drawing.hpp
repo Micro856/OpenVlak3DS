@@ -3,10 +3,13 @@
 
 #include <vector>
 #include <utility>
+
+#include "game_objects.hpp"
+
 using namespace std;
 
-void draw_border (vector< pair < int, int > > vector, PrintConsole& console);
-void draw_exit (pair < pair < int, int >, bool > exit, PrintConsole& console);
+void draw_border (vector< BoardWall > vector, PrintConsole& console);
+void draw_exit (Exit exit, PrintConsole& console);
 void draw_train (vector< pair < pair < int, int >, string > > vector, PrintConsole& console);
 
 #endif
