@@ -32,16 +32,31 @@ void draw_exit (Exit exit, PrintConsole& console) {
     }
 }
 
-void draw_train (vector< pair < pair < int, int >, string > > vector, PrintConsole& console) {
+void draw_train (vector< PlayerObject > vector, PrintConsole& console) {
     int size = vector.size();
     for (int i = 0; i < size; i++) {
-        int x = vector[i].first.second;
-        int y = vector[i].first.first;
+        int x = vector[i].x;
+        int y = vector[i].y;
         console.cursorX = x + 2;
         console.cursorY = y + 2;
-        if ( vector[i].second == "engine" ) {
+        if ( vector[i].type == "engine" ) {
             cout << "*";
-        } else if ( vector[i].second == "collect" ) {
+        } else if ( vector[i].type == "collect" ) {
+            cout << "@";
+        }
+    }
+}
+
+void draw_food (vector< FoodObject > vector, PrintConsole& console) {
+    int size = vector.size();
+    for (int i = 0; i < size; i++) {
+        int x = vector[i].x;
+        int y = vector[i].y;
+        console.cursorX = x + 2;
+        console.cursorY = y + 2;
+        if ( vector[i].type == "engine" ) {
+            cout << "*";
+        } else if ( vector[i].type == "collect" ) {
             cout << "@";
         }
     }

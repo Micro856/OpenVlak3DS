@@ -9,8 +9,8 @@
 
 using namespace std;
 
-void collision_exit (Exit exit, vector< pair < pair < int, int >, string > > train, PrintConsole* console) {
-    if ( train[0].first.first == exit.y && train[0].first.second == exit.x ) {
+void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console) {
+    if ( train[0].y == exit.y && train[0].x == exit.x ) {
         consoleSelect(console);
         if ( exit.state == false ) {
             cout << "CRASH!" << endl;
@@ -20,30 +20,45 @@ void collision_exit (Exit exit, vector< pair < pair < int, int >, string > > tra
     }
 }
 
-void collision_food (vector< pair < pair < int, int >, string > >& food, vector< pair < pair < int, int >, string > >& train, PrintConsole* console) {
+void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, PrintConsole* console) {
     int size = food.size();
     for (int i = 0; i < size; i++) {
-        if ( train[0].first.first == food[i].first.first && train[0].first.second == food[i].first.second) {
+        if ( train[0].y == food[i].y && train[0].x == food[i].x) {
             consoleSelect(console);
             cout << "YUM!" << endl;
-            pair < pair < int, int >, string > new_car = food[i];
+            PlayerObject new_entry;
+            new_entry.type = "collect";
+            new_entry.direction = train[train.size() - 1].direction;
+            if ( new_entry.direction == 'N' ) {
+                new_entry.x = train[train.size() - 1].x;
+                new_entry.y = train[train.size() - 1].y - 1;
+            } else if ( new_entry.direction == 'S' ) {
+                new_entry.x = train[train.size() - 1].x;
+                new_entry.y = train[train.size() - 1].y + 1;
+            } else if ( new_entry.direction == 'W' ) {
+                new_entry.x = train[train.size() - 1].x + 1;
+                new_entry.y = train[train.size() - 1].y;
+            } else if ( new_entry.direction == 'E' ) {
+                new_entry.x = train[train.size() - 1].x - 1;
+                new_entry.y = train[train.size() - 1].y;
+            }
             food.erase (food.begin() + i);
-            train.push_back (food[i]);
+            train.push_back (new_entry);
         }
     }   
 }
 
-void collision_wall (vector< BoardWall > wall, vector< pair < pair < int, int >, string > > train, PrintConsole* console) {
+void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, PrintConsole* console) {
     int size = wall.size();
     for (int i = 0; i < size; i++) {
-        if ( train[0].first.first == wall[i].y && train[0].first.second == wall[i].x ) {
+        if ( train[0].y == wall[i].y && train[0].x == wall[i].x ) {
             consoleSelect(console);
             cout << "CRASH!" << endl;
         }
     }
 }
 
-void open_door (vector< pair < pair < int, int >, string > > food, Exit& exit) {
+void open_door (vector< FoodObject > food, Exit& exit) {
     int size = food.size();
     if (size == 0) {
         exit.state = true;
