@@ -27,7 +27,7 @@ void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, 
             consoleSelect(console);
             cout << "YUM!" << endl;
             PlayerObject new_entry;
-            new_entry.type = "collect";
+            new_entry.type = food[i].type;
             new_entry.direction = train[train.size() - 1].direction;
             if ( new_entry.direction == 'N' ) {
                 new_entry.x = train[train.size() - 1].x;

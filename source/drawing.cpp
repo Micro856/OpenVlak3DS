@@ -25,10 +25,10 @@ void draw_exit (Exit exit, PrintConsole& console) {
     int y = exit.y;
     console.cursorX = x + 2;
     console.cursorY = y + 2;
-    if ( exit.state ) {
-        cout << " ";
-    } else {
+    if ( exit.state == 0 ) {
         cout << "E";
+    } else {
+        cout << " ";
     }
 }
 
