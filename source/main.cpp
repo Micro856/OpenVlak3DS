@@ -53,33 +53,40 @@ int main () {
         if (kDown & KEY_START) {
             break;
         }
-        if (kDown & KEY_DUP) {
-            if ( game_begun == false ) {
-                game_begun = true;
-            }
-            level.train[0].direction = 'N';
-        }
-        if (kDown & KEY_DDOWN) {
-            if ( game_begun == false ) {
-                game_begun = true;
-            }
-            level.train[0].direction = 'S';
-        }
         if (kDown & KEY_DLEFT) {
             if ( game_begun == false ) {
                 game_begun = true;
             }
-            level.train[0].direction = 'W';
-        }
-        if (kDown & KEY_DRIGHT) {
+            if ( level.train[0].direction != 'E' ) {
+                level.train[0].direction = 'W';
+            }
+        } else if (kDown & KEY_DUP) {
             if ( game_begun == false ) {
                 game_begun = true;
             }
-            level.train[0].direction = 'E';
+            if ( level.train[0].direction != 'S' ) {
+                level.train[0].direction = 'N';
+            }
+        } else if (kDown & KEY_DRIGHT) {
+            if ( game_begun == false ) {
+                game_begun = true;
+            }
+            if ( level.train[0].direction != 'W') {
+                level.train[0].direction = 'E';
+            }
+        } else if (kDown & KEY_DDOWN) {
+            if ( game_begun == false ) {
+                game_begun = true;
+            }
+            if ( level.train[0].direction != 'N') {
+                level.train[0].direction = 'S';
+            }
         }
 
         if ( game_begun == true ) {
-            if (since_movement >= 333 || since_movement == 0) {
+            if ( since_movement == 0 ) {
+                movement (level.train, level.width, level.height, last_position);
+            } else if (since_movement >= 333 || since_movement == 0) {
                 while ( since_movement >= 333 ) {
                     movement (level.train, level.width, level.height, last_position);
                     since_movement -= 333;
