@@ -33,12 +33,14 @@ int main () {
     Result romfs_state = romfsInit ();
 
     Board level;
+    int level_id = 1;
+    vector<string> lvl_list;
 
     if (romfs_state) {
         cout << "RomFS Error!" << endl;
     } else {
-        vector<string> lvl_list = get_levels ("romfs:/levels/vlak/list");
-        level = load_level (lvl_list[0]);
+        lvl_list = get_levels ("romfs:/levels/vlak/list");
+        level = load_level (lvl_list[level_id - 1]);
     }
 
     bool game_begun = false;
@@ -84,9 +86,9 @@ int main () {
             }
 
             collision_train (level.train, &log);
-            collision_exit (level.exit, level.train, &log);
             collision_wall (level.border, level.train, &log);
             collision_food (level.food, level.train, &log);
+            collision_exit (level.exit, level.train, &log, level, level_id, lvl_list, game_begun);
 
             open_door (level.food, level.exit);
         }

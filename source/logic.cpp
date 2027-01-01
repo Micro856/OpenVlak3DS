@@ -6,16 +6,20 @@
 
 #include "logic.hpp"
 #include "game_objects.hpp"
+#include "lvl_file_operations.hpp"
 
 using namespace std;
 
-void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console) {
+void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun) {
     if ( train[0].y == exit.y && train[0].x == exit.x ) {
         consoleSelect(console);
         if ( exit.state == false ) {
             cout << "CRASH!" << endl;
         } else {
+            game_begun = false;
             cout << "YOU WIN!" << endl;
+            id++;
+            level = load_level (lvl_list[id - 1]);
         }
     }
 }

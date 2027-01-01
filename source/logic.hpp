@@ -5,10 +5,11 @@
 #include <utility>
 
 #include "game_objects.hpp"
+#include "lvl_file_operations.hpp"
 
 using namespace std;
 
-void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console);
+void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun);
 void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, PrintConsole* console);
 void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, PrintConsole* console);
 void collision_train (vector< PlayerObject > train, PrintConsole* console);
