@@ -58,10 +58,53 @@ void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, Pri
     }
 }
 
+void collision_train (vector< PlayerObject > train, PrintConsole* console) {
+    int size = train.size();
+    for (int i = 1; i < size; i++) {
+        if ( train[0].y == train[i].y && train[0].x == train[i].x ) {
+            consoleSelect(console);
+            cout << "CRASH!" << endl;
+        }
+    }
+}
+
 void open_door (vector< FoodObject > food, Exit& exit) {
     int size = food.size();
     if (size == 0) {
         exit.state = true;
+    }
+}
+
+void movement ( vector< PlayerObject >& train, BoardWall dimentions) {
+    PlayerObject position = train[0];
+    if ( train[0].direction == 'N' ) {
+        train[0].y--;
+        if ( train[0].y < 0 ) {
+            train[0].y = dimentions.y - 1;
+        }
+    } else if ( train[0].direction == 'S') {
+        train[0].y++;
+        if ( train[0].y >= dimentions.y ) {
+            train[0].y = 0;
+        }
+    } else if ( train[0].direction == 'W' ) {
+        train[0].x--;
+        if ( train[0].x < 0 ) {
+            train[0].x = dimentions.x- 1;
+        }
+    } else if ( train[0].direction == 'E' ) {
+        train[0].x++;
+        if ( train[0].x >= dimentions.x ) {
+            train[0].x = 0;
+        }
+    }
+    int size = train.size();
+    for (int i = 1; i < size; i++) {
+        PlayerObject tmp = train[i];
+        train[i].x = position.x;
+        train[i].y = position.y;
+        train[i].direction = position.direction;
+        position = tmp;
     }
 }
 
