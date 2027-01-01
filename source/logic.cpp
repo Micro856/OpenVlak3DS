@@ -11,7 +11,7 @@
 using namespace std;
 
 void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun) {
-    if ( train[0].y == exit.y && train[0].x == exit.x ) {
+    if ( train[0].y == exit.y && train[0].x == exit.x ) {3
         consoleSelect(console);
         if ( exit.state == false ) {
             cout << "CRASH!" << endl;
