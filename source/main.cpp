@@ -41,6 +41,8 @@ int main () {
         level = load_level (lvl_list[0]);
     }
 
+    bool game_begun = false;
+
     while (aptMainLoop ()) {
         hidScanInput ();
 
@@ -49,31 +51,45 @@ int main () {
             break;
         }
         if (kDown & KEY_DUP) {
+            if ( game_begun == false ) {
+                game_begun = true;
+            }
             level.train[0].direction = 'N';
         }
         if (kDown & KEY_DDOWN) {
+            if ( game_begun == false ) {
+                game_begun = true;
+            }
             level.train[0].direction = 'S';
         }
         if (kDown & KEY_DLEFT) {
+            if ( game_begun == false ) {
+                game_begun = true;
+            }
             level.train[0].direction = 'W';
         }
         if (kDown & KEY_DRIGHT) {
+            if ( game_begun == false ) {
+                game_begun = true;
+            }
             level.train[0].direction = 'E';
         }
 
-        if (since_movement >= 333 || since_movement == 0) {
-            while ( since_movement >= 333 ) {
-                movement (level.train, level.width, level.height);
-                since_movement -= 333;
+        if ( game_begun == true ) {
+            if (since_movement >= 333 || since_movement == 0) {
+                while ( since_movement >= 333 ) {
+                    movement (level.train, level.width, level.height);
+                    since_movement -= 333;
+                }
             }
+
+            collision_train (level.train, &log);
+            collision_exit (level.exit, level.train, &log);
+            collision_wall (level.border, level.train, &log);
+            collision_food (level.food, level.train, &log);
+
+            open_door (level.food, level.exit);
         }
-
-        collision_train (level.train, &log);
-        collision_exit (level.exit, level.train, &log);
-        collision_wall (level.border, level.train, &log);
-        collision_food (level.food, level.train, &log);
-
-        open_door (level.food, level.exit);
 
         C3D_FrameBegin (C3D_FRAME_SYNCDRAW);
         C2D_TargetClear (game, bgColor);
@@ -84,9 +100,12 @@ int main () {
         draw_train (level.train);
 
         auto tmp_time = high_resolution_clock::now();
-        auto tmp_delta_time = duration_cast<milliseconds>(tmp_time - time);
-        delta_time = tmp_delta_time.count();
-        since_movement += delta_time;
+        if ( game_begun == true ) {
+            
+            auto tmp_delta_time = duration_cast<milliseconds>(tmp_time - time);
+            delta_time = tmp_delta_time.count();
+            since_movement += delta_time;
+        }
         time = tmp_time;
 
         C3D_FrameEnd(0);
