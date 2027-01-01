@@ -84,6 +84,9 @@ void open_door (vector< FoodObject > food, Exit& exit) {
 
 void movement ( vector< PlayerObject >& train, int width, int height, Position& last_position) {
     PlayerObject position = train[0];
+    last_position.x = position.x;
+    last_position.y = position.y;
+    last_position.direction = position.direction;
     if ( train[0].direction == 'N' ) {
         train[0].y--;
         if ( train[0].y < 0 ) {
