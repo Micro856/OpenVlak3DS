@@ -4,6 +4,7 @@
 #include <chrono>
 
 #include <3ds.h>
+#include <citro2d.h>
 
 #include "drawing.hpp"
 #include "logic.hpp"
@@ -60,10 +61,15 @@ int main () {
     long long int since_movement = 0;
 
     gfxInitDefault ();
-    PrintConsole game;
-    // PrintConsole log;
-    consoleInit (GFX_TOP, &game);
-    // consoleInit (GFX_BOTTOM, &log);
+    C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
+	C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
+	C2D_Prepare();
+    PrintConsole log;
+    consoleInit (GFX_BOTTOM, &log);
+
+    C3D_RenderTarget* game = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
+
+    u32 bgColor = C2D_Color32 (0, 0, 0, 255);
 
     while (aptMainLoop ()) {
         hidScanInput ();
@@ -99,12 +105,13 @@ int main () {
 
         open_door (food, exit);
 
-        consoleSelect (&game);
-        consoleClear ();
-        draw_border (border, game);
-        draw_exit (exit, game);
-        draw_food (food, game);
-        draw_train (train, game);
+        C3D_FrameBegin (C3D_FRAME_SYNCDRAW);
+        C2D_TargetClear (game, bgColor);
+        C2D_SceneBegin (game);
+        draw_border (border);
+        draw_exit (exit);
+        draw_food (food);
+        draw_train (train);
 
         auto tmp_time = high_resolution_clock::now();
         auto tmp_delta_time = duration_cast<milliseconds>(tmp_time - time);
@@ -112,11 +119,11 @@ int main () {
         since_movement += delta_time;
         time = tmp_time;
 
-        gfxFlushBuffers ();
-        gfxSwapBuffers ();
-        gspWaitForVBlank ();
+        C3D_FrameEnd(0);
     }
 
+    C2D_Fini();
+	C3D_Fini();
     gfxExit ();
     return 0;
 }
