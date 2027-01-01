@@ -43,7 +43,10 @@ void draw_train (vector< PlayerObject > vector) {
         int y = vector[i].y * TILE;
         if ( vector[i].type == "engine" ) {
             C2D_DrawRectSolid (x, y, 0, TILE, TILE, TrainColor);
-        } else if ( vector[i].type == "collect" ) {
+        // } else if ( vector[i].type == "collect" ) {
+        //     C2D_DrawRectSolid (x, y, 0, TILE, TILE, FoodColor);
+        // }
+        } else {
             C2D_DrawRectSolid (x, y, 0, TILE, TILE, FoodColor);
         }
     }
@@ -56,10 +59,11 @@ void draw_food (vector< FoodObject > vector) {
     for (int i = 0; i < size; i++) {
         int x = vector[i].x * TILE;
         int y = vector[i].y * TILE;
-        if ( vector[i].type == "engine" ) {
-            C2D_DrawRectSolid (x, y, 0, TILE, TILE, TrainColor);
-        } else if ( vector[i].type == "collect" ) {
-            C2D_DrawRectSolid (x, y, 0, TILE, TILE, FoodColor);
-        }
+        C2D_DrawRectSolid (x, y, 0, TILE, TILE, FoodColor);
+        // if ( vector[i].type == "engine" ) {
+        //     C2D_DrawRectSolid (x, y, 0, TILE, TILE, TrainColor);
+        // } else if ( vector[i].type == "collect" ) {
+        //     C2D_DrawRectSolid (x, y, 0, TILE, TILE, FoodColor);
+        // }
     }
 }

@@ -75,26 +75,26 @@ void open_door (vector< FoodObject > food, Exit& exit) {
     }
 }
 
-void movement ( vector< PlayerObject >& train, BoardWall dimentions) {
+void movement ( vector< PlayerObject >& train, int width, int height) {
     PlayerObject position = train[0];
     if ( train[0].direction == 'N' ) {
         train[0].y--;
         if ( train[0].y < 0 ) {
-            train[0].y = dimentions.y - 1;
+            train[0].y = height - 1;
         }
     } else if ( train[0].direction == 'S') {
         train[0].y++;
-        if ( train[0].y >= dimentions.y ) {
+        if ( train[0].y >= height ) {
             train[0].y = 0;
         }
     } else if ( train[0].direction == 'W' ) {
         train[0].x--;
         if ( train[0].x < 0 ) {
-            train[0].x = dimentions.x- 1;
+            train[0].x = width - 1;
         }
     } else if ( train[0].direction == 'E' ) {
         train[0].x++;
-        if ( train[0].x >= dimentions.x ) {
+        if ( train[0].x >= width ) {
             train[0].x = 0;
         }
     }
