@@ -61,14 +61,11 @@ int main () {
 
     gfxInitDefault ();
     PrintConsole game;
-    PrintConsole log;
+    // PrintConsole log;
     consoleInit (GFX_TOP, &game);
-    consoleInit (GFX_BOTTOM, &log);
+    // consoleInit (GFX_BOTTOM, &log);
 
     while (aptMainLoop ()) {
-
-        gspWaitForVBlank ();
-        gfxSwapBuffers ();
         hidScanInput ();
 
         u32 kDown = hidKeysDown ();
@@ -114,6 +111,10 @@ int main () {
         delta_time = tmp_delta_time.count();
         since_movement += delta_time;
         time = tmp_time;
+
+        gfxFlushBuffers ();
+        gfxSwapBuffers ();
+        gspWaitForVBlank ();
     }
 
     gfxExit ();
