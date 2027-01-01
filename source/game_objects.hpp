@@ -29,4 +29,10 @@ struct PlayerObject {
     string type;
 };
 
+struct Position {
+    int x;
+    int y;
+    char direction;
+};
+
 #endif

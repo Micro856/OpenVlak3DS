@@ -9,11 +9,11 @@
 
 using namespace std;
 
-void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun);
-void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, PrintConsole* console);
-void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, PrintConsole* console);
-void collision_train (vector< PlayerObject > train, PrintConsole* console);
+void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun, Position& last_position);
+void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, PrintConsole* console, Position last_position);
+void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, PrintConsole* console, Board& level, int id, vector<string> lvl_list, bool& game_begun, Position& last_position);
+void collision_train (vector< PlayerObject > train, PrintConsole* console, Board& level, int id, vector<string> lvl_list, bool& game_begun, Position& last_position);
 void open_door (vector< FoodObject > food, Exit& exit);
-void movement ( vector< PlayerObject >& train, int width, int height);
+void movement ( vector< PlayerObject >& train, int width, int height, Position& last_position);
 
 #endif

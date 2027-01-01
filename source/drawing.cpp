@@ -36,7 +36,7 @@ void draw_exit (Exit exit) {
 
 void draw_train (vector< PlayerObject > vector) {
     u32 TrainColor = C2D_Color32 (0, 0, 255, 255);
-    u32 FoodColor = C2D_Color32 (0, 255, 0, 255);
+    u32 FoodColor = C2D_Color32 (255, 255, 255, 255);
     int size = vector.size();
     for (int i = 0; i < size; i++) {
         int x = vector[i].x * TILE;

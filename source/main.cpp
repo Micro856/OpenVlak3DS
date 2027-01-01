@@ -35,6 +35,7 @@ int main () {
     Board level;
     int level_id = 1;
     vector<string> lvl_list;
+    Position last_position;
 
     if (romfs_state) {
         cout << "RomFS Error!" << endl;
@@ -80,15 +81,15 @@ int main () {
         if ( game_begun == true ) {
             if (since_movement >= 333 || since_movement == 0) {
                 while ( since_movement >= 333 ) {
-                    movement (level.train, level.width, level.height);
+                    movement (level.train, level.width, level.height, last_position);
                     since_movement -= 333;
                 }
             }
 
-            collision_train (level.train, &log);
-            collision_wall (level.border, level.train, &log);
-            collision_food (level.food, level.train, &log);
-            collision_exit (level.exit, level.train, &log, level, level_id, lvl_list, game_begun);
+            collision_train (level.train, &log, level, level_id, lvl_list, game_begun, last_position);
+            collision_wall (level.border, level.train, &log, level, level_id, lvl_list, game_begun, last_position);
+            collision_food (level.food, level.train, &log, last_position);
+            collision_exit (level.exit, level.train, &log, level, level_id, lvl_list, game_begun, last_position);
 
             open_door (level.food, level.exit);
         }

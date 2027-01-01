@@ -10,13 +10,19 @@
 
 using namespace std;
 
-void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun) {
-    if ( train[0].y == exit.y && train[0].x == exit.x ) {3
+void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* console, Board& level, int& id, vector<string> lvl_list, bool& game_begun, Position& last_position) {
+    if ( train[0].y == exit.y && train[0].x == exit.x ) {
         consoleSelect(console);
         if ( exit.state == false ) {
+            game_begun = false;
+            Position empty;
+            last_position = empty;
             cout << "CRASH!" << endl;
+            level = load_level (lvl_list[id - 1]);
         } else {
             game_begun = false;
+            Position empty;
+            last_position = empty;
             cout << "YOU WIN!" << endl;
             id++;
             level = load_level (lvl_list[id - 1]);
@@ -24,7 +30,7 @@ void collision_exit (Exit exit, vector< PlayerObject > train, PrintConsole* cons
     }
 }
 
-void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, PrintConsole* console) {
+void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, PrintConsole* console, Position last_position) {
     int size = food.size();
     for (int i = 0; i < size; i++) {
         if ( train[0].y == food[i].y && train[0].x == food[i].x) {
@@ -32,42 +38,39 @@ void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, 
             cout << "YUM!" << endl;
             PlayerObject new_entry;
             new_entry.type = food[i].type;
-            new_entry.direction = train[train.size() - 1].direction;
-            if ( new_entry.direction == 'N' ) {
-                new_entry.x = train[train.size() - 1].x;
-                new_entry.y = train[train.size() - 1].y + 1;
-            } else if ( new_entry.direction == 'S' ) {
-                new_entry.x = train[train.size() - 1].x;
-                new_entry.y = train[train.size() - 1].y - 1;
-            } else if ( new_entry.direction == 'W' ) {
-                new_entry.x = train[train.size() - 1].x + 1;
-                new_entry.y = train[train.size() - 1].y;
-            } else if ( new_entry.direction == 'E' ) {
-                new_entry.x = train[train.size() - 1].x - 1;
-                new_entry.y = train[train.size() - 1].y;
-            }
+            new_entry.direction = last_position.direction;
+            new_entry.x = last_position.x;
+            new_entry.y = last_position.y;
             food.erase (food.begin() + i);
             train.push_back (new_entry);
         }
     }   
 }
 
-void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, PrintConsole* console) {
+void collision_wall (vector< BoardWall > wall, vector< PlayerObject > train, PrintConsole* console, Board& level, int id, vector<string> lvl_list, bool& game_begun, Position& last_position) {
     int size = wall.size();
     for (int i = 0; i < size; i++) {
         if ( train[0].y == wall[i].y && train[0].x == wall[i].x ) {
             consoleSelect(console);
+            game_begun = false;
+            Position empty;
+            last_position = empty;
             cout << "CRASH!" << endl;
+            level = load_level (lvl_list[id - 1]);
         }
     }
 }
 
-void collision_train (vector< PlayerObject > train, PrintConsole* console) {
+void collision_train (vector< PlayerObject > train, PrintConsole* console, Board& level, int id, vector<string> lvl_list, bool& game_begun, Position& last_position) {
     int size = train.size();
     for (int i = 1; i < size; i++) {
         if ( train[0].y == train[i].y && train[0].x == train[i].x ) {
             consoleSelect(console);
+            game_begun = false;
+            Position empty;
+            last_position = empty;
             cout << "CRASH!" << endl;
+            level = load_level (lvl_list[id - 1]);
         }
     }
 }
@@ -79,7 +82,7 @@ void open_door (vector< FoodObject > food, Exit& exit) {
     }
 }
 
-void movement ( vector< PlayerObject >& train, int width, int height) {
+void movement ( vector< PlayerObject >& train, int width, int height, Position& last_position) {
     PlayerObject position = train[0];
     if ( train[0].direction == 'N' ) {
         train[0].y--;
@@ -106,8 +109,11 @@ void movement ( vector< PlayerObject >& train, int width, int height) {
     for (int i = 1; i < size; i++) {
         PlayerObject tmp = train[i];
         train[i].x = position.x;
+        last_position.x = position.x;
         train[i].y = position.y;
+        last_position.y = position.y;
         train[i].direction = position.direction;
+        last_position.direction = position.direction;
         position = tmp;
     }
 }
