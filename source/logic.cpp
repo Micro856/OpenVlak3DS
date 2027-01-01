@@ -31,10 +31,10 @@ void collision_food (vector< FoodObject >& food, vector< PlayerObject >& train, 
             new_entry.direction = train[train.size() - 1].direction;
             if ( new_entry.direction == 'N' ) {
                 new_entry.x = train[train.size() - 1].x;
-                new_entry.y = train[train.size() - 1].y - 1;
+                new_entry.y = train[train.size() - 1].y + 1;
             } else if ( new_entry.direction == 'S' ) {
                 new_entry.x = train[train.size() - 1].x;
-                new_entry.y = train[train.size() - 1].y + 1;
+                new_entry.y = train[train.size() - 1].y - 1;
             } else if ( new_entry.direction == 'W' ) {
                 new_entry.x = train[train.size() - 1].x + 1;
                 new_entry.y = train[train.size() - 1].y;
