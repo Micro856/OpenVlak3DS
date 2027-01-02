@@ -112,11 +112,11 @@ void movement ( vector< PlayerObject >& train, int width, int height, Position& 
     for (int i = 1; i < size; i++) {
         PlayerObject tmp = train[i];
         train[i].x = position.x;
-        last_position.x = position.x;
+        last_position.x = tmp.x;
         train[i].y = position.y;
-        last_position.y = position.y;
+        last_position.y = tmp.y;
         train[i].direction = position.direction;
-        last_position.direction = position.direction;
+        last_position.direction = tmp.direction;
         position = tmp;
     }
 }
