@@ -104,10 +104,18 @@ int main () {
         C3D_FrameBegin (C3D_FRAME_SYNCDRAW);
         C2D_TargetClear (game, bgColor);
         C2D_SceneBegin (game);
-        draw_border (level.border);
-        draw_exit (level.exit);
-        draw_food (level.food);
-        draw_train (level.train);
+        int tile_size;
+        if ( level.width == 20 && level.height == 12 ) {
+            tile_size = 20;
+        } else if ( level.width == 40 && level.height == 24 ) {
+            tile_size = 10;
+        } else {
+            tile_size = 2;
+        }
+        draw_border (level.border, tile_size);
+        draw_exit (level.exit, tile_size);
+        draw_food (level.food, tile_size);
+        draw_train (level.train, tile_size);
 
         auto tmp_time = high_resolution_clock::now();
         if ( game_begun == true ) {

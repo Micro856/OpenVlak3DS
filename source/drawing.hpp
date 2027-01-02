@@ -8,9 +8,9 @@
 
 using namespace std;
 
-void draw_border (vector< BoardWall > vector);
-void draw_exit (Exit exit);
-void draw_train (vector< PlayerObject > vector);
-void draw_food (vector< FoodObject > vector);
+void draw_border (vector< BoardWall > vector, int tile_size);
+void draw_exit (Exit exit, int tile_size);
+void draw_train (vector< PlayerObject > vector, int tile_size);
+void draw_food (vector< FoodObject > vector, int tile_size);
 
 #endif
