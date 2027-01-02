@@ -47,6 +47,40 @@ int main () {
     bool game_begun = false;
 
     while (aptMainLoop ()) {
+        if ( game_begun == true ) {
+            if ( since_movement == 0 ) {
+                movement (level.train, level.width, level.height, last_position);
+            } else if (since_movement >= 333 || since_movement == 0) {
+                while ( since_movement >= 333 ) {
+                    movement (level.train, level.width, level.height, last_position);
+                    since_movement -= 333;
+                }
+            }
+
+            collision_train (level.train, &log, level, level_id, lvl_list, game_begun, last_position);
+            collision_wall (level.border, level.train, &log, level, level_id, lvl_list, game_begun, last_position);
+            collision_food (level.food, level.train, &log, last_position);
+            collision_exit (level.exit, level.train, &log, level, level_id, lvl_list, game_begun, last_position);
+
+            open_door (level.food, level.exit);
+        }
+
+        C3D_FrameBegin (C3D_FRAME_SYNCDRAW);
+        C2D_TargetClear (game, bgColor);
+        C2D_SceneBegin (game);
+        int tile_size;
+        if ( level.width == 20 && level.height == 12 ) {
+            tile_size = 20;
+        } else if ( level.width == 40 && level.height == 24 ) {
+            tile_size = 10;
+        } else {
+            tile_size = 2;
+        }
+        draw_border (level.border, tile_size);
+        draw_exit (level.exit, tile_size);
+        draw_food (level.food, tile_size);
+        draw_train (level.train, tile_size);
+
         hidScanInput ();
 
         u32 kDown = hidKeysDown ();
@@ -82,40 +116,6 @@ int main () {
                 level.train[0].direction = 'S';
             }
         }
-
-        if ( game_begun == true ) {
-            if ( since_movement == 0 ) {
-                movement (level.train, level.width, level.height, last_position);
-            } else if (since_movement >= 333 || since_movement == 0) {
-                while ( since_movement >= 333 ) {
-                    movement (level.train, level.width, level.height, last_position);
-                    since_movement -= 333;
-                }
-            }
-
-            collision_train (level.train, &log, level, level_id, lvl_list, game_begun, last_position);
-            collision_wall (level.border, level.train, &log, level, level_id, lvl_list, game_begun, last_position);
-            collision_food (level.food, level.train, &log, last_position);
-            collision_exit (level.exit, level.train, &log, level, level_id, lvl_list, game_begun, last_position);
-
-            open_door (level.food, level.exit);
-        }
-
-        C3D_FrameBegin (C3D_FRAME_SYNCDRAW);
-        C2D_TargetClear (game, bgColor);
-        C2D_SceneBegin (game);
-        int tile_size;
-        if ( level.width == 20 && level.height == 12 ) {
-            tile_size = 20;
-        } else if ( level.width == 40 && level.height == 24 ) {
-            tile_size = 10;
-        } else {
-            tile_size = 2;
-        }
-        draw_border (level.border, tile_size);
-        draw_exit (level.exit, tile_size);
-        draw_food (level.food, tile_size);
-        draw_train (level.train, tile_size);
 
         auto tmp_time = high_resolution_clock::now();
         if ( game_begun == true ) {
